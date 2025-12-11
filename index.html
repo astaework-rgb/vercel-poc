@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Vulnerability - Subdomain Takeover</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        h1 {
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+        .badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        p {
+            line-height: 1.8;
+            color: #ccc;
+        }
+        .highlight {
+            background: rgba(255,107,107,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #ff6b6b;
+            text-align: left;
+        }
+        code {
+            background: rgba(0,0,0,0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="badge">SECURITY RESEARCH</div>
+        <h1>Subdomain Takeover</h1>
+        <h2>Proof of Concept</h2>
+        
+        <div class="highlight">
+            <strong>Vulnerability:</strong> Dangling CNAME Record<br>
+            <strong>Domain:</strong> <code>legacy.bitdelta.com</code><br>
+            <strong>Impact:</strong> HIGH - Full subdomain control<br>
+            <strong>Status:</strong> Reported via Bug Bounty Program
+        </div>
+        
+        <p>
+            This page demonstrates a subdomain takeover vulnerability. 
+            The DNS CNAME record for this subdomain points to Vercel, 
+            but no deployment existed to claim it.
+        </p>
+        
+        <p>
+            <strong>This is NOT malicious.</strong> This demonstration is part of 
+            authorized security research under BitDelta's bug bounty program.
+        </p>
+        
+        <div class="footer">
+            Discovered: December 2025<br>
+            This page will be removed after the vulnerability is acknowledged.
+        </div>
+    </div>
+</body>
+</html>
